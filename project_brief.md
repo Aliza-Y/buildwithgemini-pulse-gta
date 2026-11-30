@@ -1,12 +1,17 @@
 # My agent: PulseGTA (Ontario OffHours)
-One-liner: A conversational weekend concierge that helps busy 9-to-5 Ontario professionals discover, vet, and plan their downtime with a curated catalog of GTA & Ontario tech, entertainment, and seasonal events, complete with no-BS attendance verdicts, ticketing intelligence, and visual itineraries.
+One-liner: An AI events concierge for Toronto and the Greater Toronto Area (GTA) that helps busy 9-to-5 professionals discover, verify, and plan downtime using 100% real, verified live data with zero hallucination.
 
-Tool coverage:
-- Memory: Remembers your home base / GTA municipality (e.g. Downtown Toronto, Mississauga, Markham, Waterloo), commute preference (TTC/GO Transit vs. driving/parking), preferred weekend vibe (tech hackathon/networking, comedy club, food fest, seasonal haunts/markets), budget tier (free, under $30, splurge), social dynamic (solo explorer, date night, crew/friends), and past events you loved or disliked.
-- Tools: Real lookups and actions including `search_events` (filter by GTA/Ontario region, date range, category, and budget), `get_event_verdict` (fetches "What to Expect", "Who Should Attend vs. Skip", "Crowd & Dress Code", and verified ticketing links/pricing), and `save_to_weekend_plan`.
-- Catalog/UI: A Firestore collection of curated GTA & Ontario events rendered in rich A2UI cards with category tags, city badges, price tier, "Verdict" indicator, and direct ticket links.
-- Image gen: Generates a stylized "Weekend Moodboard" or visual event vibe preview using gemini-3.1-flash-lite-image to preview the atmosphere before buying tickets.
-- Sandbox: Python code execution for "Weekend Outing Math" — computes total outing cost (tickets + transit fare/parking + average food/drink) and validates commute timing between multi-stop weekend plans.
+## Live Data Sources & Tools:
+- **Ticketmaster Discovery:** Live entertainment, arena sports (Raptors, Maple Leafs), concerts, stand-up comedy, and theatre across Ontario (`search_ticketmaster`).
+- **Luma Tech Calendars:** Direct iCal feed parser covering tech meetups, AI demo nights, and developer gatherings across the GTA and Waterloo Region (`search_tech_events`).
+- **Verified Web Event Search:** Async ADK sub-agent grounded in Google Search with a strict HTTP verification engine that checks for HTTP 200, confirms specific event pages (dropping directory/roundup/aggregator pages), prioritizes schema.org `Event` JSON-LD, strips sidebars/nav/ads, and extracts verified dates, times, and admission prices (`search_web_events`).
+- **Live Weather via Open-Meteo:** Geocoding and daily forecast tool for outdoor events up to ~16 days ahead, reporting "forecast not available yet" beyond that horizon (`get_weather_forecast`).
+- **Weekend Budget Estimator:** Transit fare and parking estimation logic for outing planning (`calculate_weekend_budget_and_transit`).
 
-Recommended for every project: memory (Memory Bank), storage (Firestore + Cloud Storage), tools (ADK function tools), image generation (gemini-3.1-flash-lite-image), A2UI (rich event cards).
-Agent-specific / stretch (pick what fits): Code sandbox for transit & budget calculations, Google Maps Platform / Places API for venue details, video teaser with Omni, and Cloud Run deployment with a futuristic dark-mode frontend.
+## Personalization & Persistence:
+- **Long-Term Memory:** Vertex AI Memory Bank integration via `PreloadMemoryTool` and post-turn callbacks to remember home municipalities, commute styles (TTC/GO vs. driving), and event tastes across sessions.
+- **Per-Visitor Saved Events:** Google Cloud Firestore (`saved_events` collection) scoped by an anonymous client-generated UUID in `localStorage`, accessible both through agent tools (`save_event`, `list_saved_events`) and fast direct REST endpoints (`/api/saved`).
+
+## Architecture & Frontend:
+- **Dark-Mode Web UI:** Responsive chat interface featuring clean event cards with direct "☆ Save" / "★ Saved" toggle buttons and an interactive "★ My Plan" sliding panel.
+- **Cloud Run & Agent Platform:** FastAPI proxy communicating with the deployed ADK Agent Runtime over the A2A protocol, equipped with sliding-window rate limiting (20 req/hr) and input validation guardrails.
