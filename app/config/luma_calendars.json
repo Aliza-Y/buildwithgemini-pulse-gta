@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cal-ga4xvGUa9Za5WKP",
+    "name": "AI in Toronto",
+    "slug": "aiintoronto",
+    "page_url": "https://lu.ma/aiintoronto",
+    "region": "GTA",
+    "focus": "Artificial Intelligence, LLM Architecture, Builder Workshops",
+    "ical_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-ga4xvGUa9Za5WKP"
+  },
+  {
+    "id": "cal-05jPeXeBQT1g9n3",
+    "name": "TorontoAI - Toronto's AI Community",
+    "slug": "torontoai",
+    "page_url": "https://lu.ma/torontoai",
+    "region": "GTA",
+    "focus": "AI Engineers, Agents & Technical Practitioners",
+    "ical_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-05jPeXeBQT1g9n3"
+  },
+  {
+    "id": "cal-DdUEFsYsDVh7osG",
+    "name": "Toronto Tech Week",
+    "slug": "torontotechweek",
+    "page_url": "https://lu.ma/torontotechweek",
+    "region": "GTA",
+    "focus": "Startups, Founders, VC & Builders",
+    "ical_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-DdUEFsYsDVh7osG"
+  },
+  {
+    "id": "cal-eEsb5IHwuJEW9eV",
+    "name": "Machine Learning Toronto (MLTO)",
+    "slug": "mlto",
+    "page_url": "https://lu.ma/mlto",
+    "region": "GTA",
+    "focus": "Deep Learning, Research & Technical Talks",
+    "ical_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-eEsb5IHwuJEW9eV"
+  },
+  {
+    "id": "cal-JyxiKgDYFePUjAL",
+    "name": "MaRS Discovery District",
+    "slug": "marsdd",
+    "page_url": "https://lu.ma/marsdd",
+    "region": "GTA",
+    "focus": "Tech Innovation, Cleantech & Venture Demos",
+    "ical_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-JyxiKgDYFePUjAL"
+  },
+  {
+    "id": "cal-xN0J6QkQRTN3jiU",
+    "name": "Communitech (Kitchener-Waterloo)",
+    "slug": "communitech",
+    "page_url": "https://lu.ma/communitech",
+    "region": "Waterloo Region",
+    "focus": "KW Startups, Scaleups & Tech Leaders",
+    "ical_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-xN0J6QkQRTN3jiU"
+  }
+]
